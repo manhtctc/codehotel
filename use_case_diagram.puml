@@ -1,0 +1,62 @@
+@startuml
+!define RECTANGLE class
+
+left to right direction
+
+actor "Khách vãng lai\n(Guest)" as Guest
+actor "Người dùng đã đăng nhập\n(Registered User)" as User
+actor "Quản trị viên\n(Admin)" as Admin
+actor "Hệ thống Crawler\n(Automated)" as Crawler
+
+rectangle "Hệ thống StayEase" {
+  usecase UC1 as "Xem trang chủ\n- Điểm đến nổi bật\n- Khách sạn hàng đầu"
+  usecase UC2 as "Tìm kiếm khách sạn\n- Theo địa điểm, giá, rating\n- Sắp xếp, phân trang"
+  usecase UC3 as "Xem chi tiết khách sạn\n- Thư viện ảnh, mô tả\n- Tiện nghi, đánh giá"
+  usecase UC4 as "Xem danh sách phòng\n- Loại phòng, giá\n- Sức chứa, giường"
+  usecase UC5 as "Tính giá đặt phòng\n- Chọn ngày, số khách\n- Xem tổng tiền + thuế"
+  usecase UC6 as "Đăng ký tài khoản"
+  usecase UC7 as "Đăng nhập"
+  usecase UC8 as "Đặt phòng\n(Thông báo xác nhận)"
+  usecase UC9 as "Đăng xuất"
+
+  usecase UC10 as "Quản lý dữ liệu khách sạn\n- Seed dữ liệu mẫu\n- Tạo dữ liệu hàng loạt"
+  usecase UC11 as "Thu thập dữ liệu tự động\n- Crawl Booking.com\n- Crawl Agoda"
+  usecase UC12 as "Quản lý hình ảnh\n- Cập nhật ảnh\n- Fix ảnh lỗi\n- Gán ảnh theo location"
+  usecase UC13 as "Kiểm tra & xác minh\n- Verify ảnh\n- Kiểm tra query\n- Audit dữ liệu"
+  usecase UC14 as "Crawl ảnh & phòng\n- Lấy ảnh gallery\n- Lấy thông tin phòng\n- Crawl từ Booking/Agoda"
+}
+
+' Guest relationships
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+Guest --> UC4
+Guest --> UC5
+Guest --> UC6
+Guest --> UC7
+
+' User relationships (extends Guest)
+User --> UC6 : <<extend>>
+User --> UC7 : <<extend>>
+User --> UC8
+User --> UC9
+
+' Include relationships for booking
+UC5 ..> UC3 : <<include>>
+UC5 ..> UC4 : <<include>>
+UC8 ..> UC5 : <<include>>
+
+' Admin relationships
+Admin --> UC10
+Admin --> UC11
+Admin --> UC12
+Admin --> UC13
+
+' Crawler system relationships
+Crawler --> UC14
+Crawler --> UC11
+
+UC14 ..> UC3 : <<extend>>
+UC14 ..> UC4 : <<extend>>
+
+@enduml

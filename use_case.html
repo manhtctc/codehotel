@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayEase - Use Case Diagram</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(135deg, #e8ecf1, #d5dce6);
+    display: flex; justify-content: center; padding: 30px;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  }
+  .container {
+    background: white; border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15); overflow: hidden;
+    max-width: 1500px; width: 100%;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    padding: 20px 36px; display: flex; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .header h1 { color: white; font-size: 20px; font-weight: 700; }
+  .header h1 span { color: #f0c040; }
+  .header .sub { color: rgba(255,255,255,0.5); font-size: 12px; }
+  .legend-bar { display: flex; gap: 16px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.85); }
+  .legend-dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  svg { display: block; width: 100%; height: auto; }
+  .footer {
+    background: #f7f9fc; padding: 12px 36px;
+    border-top: 1px solid #e9edf4;
+    display: flex; justify-content: space-between; font-size: 12px; color: #888;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>StayEase &middot; So do Use Case</h1>
+      <div class="sub">He thong dat phong khach san truc tuyen</div>
+    </div>
+    <div class="legend-bar">
+      <span class="legend-item"><span class="legend-dot" style="background:#e3f2fd;border:2px solid #1565C0"></span> Guest</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#e8f5e9;border:2px solid #2E7D32"></span> Registered</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#fce4ec;border:2px solid #C62828"></span> Admin</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#f3e5f5;border:2px solid #6A1B9A"></span> Crawler</span>
+    </div>
+  </div>
+
+<svg viewBox="0 0 1440 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ag" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#1565C0"/>
+    </marker>
+    <marker id="au" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#2E7D32"/>
+    </marker>
+    <marker id="aa" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#C62828"/>
+    </marker>
+    <marker id="ac" markerWidth="9" markerHeight="6" refX="9" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#6A1B9A"/>
+    </marker>
+    <marker id="ainc" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto">
+      <polygon points="0 0,8 2.5,0 5" fill="#E65100"/>
+    </marker>
+    <marker id="aext" markerWidth="8" markerHeight="5" refX="8" refY="2.5" orient="auto">
+      <polygon points="0 0,8 2.5,0 5" fill="#1565C0"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-20%" width="120%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.10"/>
+    </filter>
+    <filter id="sh2" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="1080" fill="#fafbfc"/>
+
+  <!-- System Boundary -->
+  <rect x="280" y="65" width="910" height="950" fill="none" stroke="#1a1a2e" stroke-width="2.5" rx="14" stroke-dasharray="8,4"/>
+  <rect x="280" y="65" width="910" height="34" fill="#1a1a2e" rx="14"/>
+  <rect x="280" y="82" width="910" height="17" fill="#1a1a2e"/>
+  <text x="735" y="87" text-anchor="middle" fill="white" font-size="14" font-weight="bold" letter-spacing="2">HE THONG StayEase</text>
+
+  <!-- Zone labels -->
+  <text x="735" y="125" text-anchor="middle" fill="#1565C0" font-size="11" font-weight="bold" letter-spacing="1">KHU VUC KHACH VANG LAI (GUEST)</text>
+  <line x1="360" y1="132" x2="1110" y2="132" stroke="#1565C0" stroke-width="0.5" opacity="0.2"/>
+
+  <text x="735" y="555" text-anchor="middle" fill="#2E7D32" font-size="11" font-weight="bold" letter-spacing="1">KHU VUC NGUOI DUNG DA DANG NHAP</text>
+  <line x1="360" y1="562" x2="1110" y2="562" stroke="#2E7D32" stroke-width="0.5" opacity="0.2"/>
+
+  <text x="735" y="675" text-anchor="middle" fill="#C62828" font-size="11" font-weight="bold" letter-spacing="1">KHU VUC QUAN TRI &amp; CRAWLER</text>
+  <line x1="360" y1="682" x2="1110" y2="682" stroke="#C62828" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- ===================== ACTORS ===================== -->
+
+  <!-- Guest -->
+  <g filter="url(#sh2)">
+    <ellipse cx="120" cy="210" rx="27" ry="27" fill="#e3f2fd" stroke="#1565C0" stroke-width="2.5"/>
+    <circle cx="120" cy="202" r="9" fill="none" stroke="#1565C0" stroke-width="1.8"/>
+    <path d="M97,234 Q120,248 143,234" fill="none" stroke="#1565C0" stroke-width="1.8"/>
+    <line x1="120" y1="237" x2="120" y2="275" stroke="#1565C0" stroke-width="2"/>
+    <line x1="90" y1="256" x2="150" y2="256" stroke="#1565C0" stroke-width="2"/>
+    <line x1="120" y1="275" x2="94" y2="310" stroke="#1565C0" stroke-width="2"/>
+    <line x1="120" y1="275" x2="146" y2="310" stroke="#1565C0" stroke-width="2"/>
+  </g>
+  <text x="120" y="340" text-anchor="middle" fill="#1565C0" font-size="14" font-weight="bold">Khach vang lai</text>
+  <text x="120" y="358" text-anchor="middle" fill="#888" font-size="11">(Guest)</text>
+
+  <!-- User -->
+  <g filter="url(#sh2)">
+    <ellipse cx="120" cy="480" rx="27" ry="27" fill="#e8f5e9" stroke="#2E7D32" stroke-width="2.5"/>
+    <circle cx="120" cy="472" r="9" fill="none" stroke="#2E7D32" stroke-width="1.8"/>
+    <path d="M97,504 Q120,518 143,504" fill="none" stroke="#2E7D32" stroke-width="1.8"/>
+    <line x1="120" y1="507" x2="120" y2="545" stroke="#2E7D32" stroke-width="2"/>
+    <line x1="90" y1="526" x2="150" y2="526" stroke="#2E7D32" stroke-width="2"/>
+    <line x1="120" y1="545" x2="94" y2="580" stroke="#2E7D32" stroke-width="2"/>
+    <line x1="120" y1="545" x2="146" y2="580" stroke="#2E7D32" stroke-width="2"/>
+  </g>
+  <text x="120" y="610" text-anchor="middle" fill="#2E7D32" font-size="14" font-weight="bold">Nguoi dung</text>
+  <text x="120" y="628" text-anchor="middle" fill="#888" font-size="11">(Da dang nhap)</text>
+
+  <!-- Admin -->
+  <g filter="url(#sh2)">
+    <ellipse cx="1340" cy="210" rx="27" ry="27" fill="#fce4ec" stroke="#C62828" stroke-width="2.5"/>
+    <circle cx="1340" cy="202" r="9" fill="none" stroke="#C62828" stroke-width="1.8"/>
+    <path d="M1317,234 Q1340,248 1363,234" fill="none" stroke="#C62828" stroke-width="1.8"/>
+    <line x1="1340" y1="237" x2="1340" y2="275" stroke="#C62828" stroke-width="2"/>
+    <line x1="1310" y1="256" x2="1370" y2="256" stroke="#C62828" stroke-width="2"/>
+    <line x1="1340" y1="275" x2="1314" y2="310" stroke="#C62828" stroke-width="2"/>
+    <line x1="1340" y1="275" x2="1366" y2="310" stroke="#C62828" stroke-width="2"/>
+  </g>
+  <text x="1340" y="340" text-anchor="middle" fill="#C62828" font-size="14" font-weight="bold">Quan tri vien</text>
+  <text x="1340" y="358" text-anchor="middle" fill="#888" font-size="11">(Admin)</text>
+
+  <!-- Crawler -->
+  <g filter="url(#sh2)">
+    <ellipse cx="1340" cy="480" rx="27" ry="27" fill="#f3e5f5" stroke="#6A1B9A" stroke-width="2.5"/>
+    <circle cx="1340" cy="472" r="9" fill="none" stroke="#6A1B9A" stroke-width="1.8"/>
+    <path d="M1317,504 Q1340,518 1363,504" fill="none" stroke="#6A1B9A" stroke-width="1.8"/>
+    <line x1="1340" y1="507" x2="1340" y2="545" stroke="#6A1B9A" stroke-width="2"/>
+    <line x1="1310" y1="526" x2="1370" y2="526" stroke="#6A1B9A" stroke-width="2"/>
+    <line x1="1340" y1="545" x2="1314" y2="580" stroke="#6A1B9A" stroke-width="2"/>
+    <line x1="1340" y1="545" x2="1366" y2="580" stroke="#6A1B9A" stroke-width="2"/>
+  </g>
+  <text x="1340" y="610" text-anchor="middle" fill="#6A1B9A" font-size="14" font-weight="bold">He thong Crawler</text>
+  <text x="1340" y="628" text-anchor="middle" fill="#888" font-size="11">(Tu dong)</text>
+
+  <!-- ===================== GUEST UC - LEFT COL ===================== -->
+
+  <!-- UC01 -->
+  <g filter="url(#sh)">
+    <ellipse cx="560" cy="160" rx="115" ry="24" fill="white" stroke="#1565C0" stroke-width="1.8"/>
+    <text x="560" y="156" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="bold">UC01</text>
+    <text x="560" y="172" text-anchor="middle" fill="#222" font-size="12">Xem trang chu</text>
+  </g>
+
+  <!-- UC02 -->
+  <g filter="url(#sh)">
+    <ellipse cx="560" cy="250" rx="115" ry="24" fill="white" stroke="#1565C0" stroke-width="1.8"/>
+    <text x="560" y="246" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="bold">UC02</text>
+    <text x="560" y="262" text-anchor="middle" fill="#222" font-size="12">Tim kiem khach san</text>
+  </g>
+
+  <!-- UC03 -->
+  <g filter="url(#sh)">
+    <ellipse cx="560" cy="340" rx="115" ry="24" fill="white" stroke="#1565C0" stroke-width="1.8"/>
+    <text x="560" y="336" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="bold">UC03</text>
+    <text x="560" y="352" text-anchor="middle" fill="#222" font-size="12">Xem chi tiet KS</text>
+  </g>
+
+  <!-- UC05 (sits next to UC03) -->
+  <g filter="url(#sh)">
+    <ellipse cx="850" cy="340" rx="115" ry="24" fill="white" stroke="#1565C0" stroke-width="1.8"/>
+    <text x="850" y="336" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="bold">UC05</text>
+    <text x="850" y="352" text-anchor="middle" fill="#222" font-size="12">Xem thu vien anh</text>
+  </g>
+
+  <!-- UC04 -->
+  <g filter="url(#sh)">
+    <ellipse cx="560" cy="430" rx="115" ry="24" fill="white" stroke="#1565C0" stroke-width="1.8"/>
+    <text x="560" y="426" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="bold">UC04</text>
+    <text x="560" y="442" text-anchor="middle" fill="#222" font-size="12">Xem danh sach phong</text>
+  </g>
+
+  <!-- ===================== GUEST UC - RIGHT COL ===================== -->
+
+  <!-- UC06 -->
+  <g filter="url(#sh)">
+    <ellipse cx="850" cy="250" rx="115" ry="24" fill="white" stroke="#1565C0" stroke-width="1.8"/>
+    <text x="850" y="246" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="bold">UC06</text>
+    <text x="850" y="262" text-anchor="middle" fill="#222" font-size="12">Tinh gia dat phong</text>
+  </g>
+
+  <!-- UC07 -->
+  <g filter="url(#sh)">
+    <ellipse cx="850" cy="430" rx="115" ry="24" fill="white" stroke="#1565C0" stroke-width="1.8"/>
+    <text x="850" y="426" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="bold">UC07</text>
+    <text x="850" y="442" text-anchor="middle" fill="#222" font-size="12">Dang ky tai khoan</text>
+  </g>
+
+  <!-- UC08 -->
+  <g filter="url(#sh)">
+    <ellipse cx="850" cy="500" rx="115" ry="24" fill="white" stroke="#1565C0" stroke-width="1.8"/>
+    <text x="850" y="496" text-anchor="middle" fill="#1565C0" font-size="10" font-weight="bold">UC08</text>
+    <text x="850" y="512" text-anchor="middle" fill="#222" font-size="12">Dang nhap</text>
+  </g>
+
+  <!-- ===================== USER UC ===================== -->
+
+  <!-- UC09 -->
+  <g filter="url(#sh)">
+    <ellipse cx="700" cy="600" rx="115" ry="24" fill="white" stroke="#2E7D32" stroke-width="1.8"/>
+    <text x="700" y="596" text-anchor="middle" fill="#2E7D32" font-size="10" font-weight="bold">UC09</text>
+    <text x="700" y="612" text-anchor="middle" fill="#222" font-size="12">Dat phong khach san</text>
+  </g>
+
+  <!-- UC10 -->
+  <g filter="url(#sh)">
+    <ellipse cx="850" cy="600" rx="115" ry="24" fill="white" stroke="#2E7D32" stroke-width="1.8"/>
+    <text x="850" y="596" text-anchor="middle" fill="#2E7D32" font-size="10" font-weight="bold">UC10</text>
+    <text x="850" y="612" text-anchor="middle" fill="#222" font-size="12">Dang xuat</text>
+  </g>
+
+  <!-- ===================== ADMIN / CRAWLER UC ===================== -->
+
+  <!-- UC11 -->
+  <g filter="url(#sh)">
+    <ellipse cx="560" cy="725" rx="115" ry="24" fill="white" stroke="#C62828" stroke-width="1.8"/>
+    <text x="560" y="721" text-anchor="middle" fill="#C62828" font-size="10" font-weight="bold">UC11</text>
+    <text x="560" y="737" text-anchor="middle" fill="#222" font-size="12">Seed du lieu mau</text>
+  </g>
+
+  <!-- UC12 -->
+  <g filter="url(#sh)">
+    <ellipse cx="560" cy="815" rx="115" ry="24" fill="white" stroke="#C62828" stroke-width="1.8"/>
+    <text x="560" y="811" text-anchor="middle" fill="#C62828" font-size="10" font-weight="bold">UC12</text>
+    <text x="560" y="827" text-anchor="middle" fill="#222" font-size="12">Tao du lieu hang loat</text>
+  </g>
+
+  <!-- UC13 -->
+  <g filter="url(#sh)">
+    <ellipse cx="850" cy="725" rx="115" ry="24" fill="white" stroke="#6A1B9A" stroke-width="1.8"/>
+    <text x="850" y="721" text-anchor="middle" fill="#6A1B9A" font-size="10" font-weight="bold">UC13</text>
+    <text x="850" y="737" text-anchor="middle" fill="#222" font-size="12">Crawl du lieu KS</text>
+  </g>
+
+  <!-- UC14 -->
+  <g filter="url(#sh)">
+    <ellipse cx="850" cy="815" rx="115" ry="24" fill="white" stroke="#6A1B9A" stroke-width="1.8"/>
+    <text x="850" y="811" text-anchor="middle" fill="#6A1B9A" font-size="10" font-weight="bold">UC14</text>
+    <text x="850" y="827" text-anchor="middle" fill="#222" font-size="12">Crawl anh &amp; phong</text>
+  </g>
+
+  <!-- UC15 -->
+  <g filter="url(#sh)">
+    <ellipse cx="560" cy="905" rx="115" ry="24" fill="white" stroke="#C62828" stroke-width="1.8"/>
+    <text x="560" y="901" text-anchor="middle" fill="#C62828" font-size="10" font-weight="bold">UC15</text>
+    <text x="560" y="917" text-anchor="middle" fill="#222" font-size="12">Quan ly &amp; sua anh</text>
+  </g>
+
+  <!-- UC16 -->
+  <g filter="url(#sh)">
+    <ellipse cx="850" cy="905" rx="115" ry="24" fill="white" stroke="#C62828" stroke-width="1.8"/>
+    <text x="850" y="901" text-anchor="middle" fill="#C62828" font-size="10" font-weight="bold">UC16</text>
+    <text x="850" y="917" text-anchor="middle" fill="#222" font-size="12">Kiem tra &amp; xac minh</text>
+  </g>
+
+  <!-- ===================== ASSOCIATIONS: GUEST ===================== -->
+
+  <!-- Guest to left col -->
+  <line x1="148" y1="222" x2="442" y2="162" stroke="#1565C0" stroke-width="1.5" marker-end="url(#ag)"/>
+  <line x1="148" y1="240" x2="442" y2="252" stroke="#1565C0" stroke-width="1.5" marker-end="url(#ag)"/>
+  <line x1="148" y1="258" x2="442" y2="342" stroke="#1565C0" stroke-width="1.5" marker-end="url(#ag)"/>
+  <line x1="148" y1="276" x2="442" y2="432" stroke="#1565C0" stroke-width="1.5" marker-end="url(#ag)"/>
+
+  <!-- Guest to right col -->
+  <line x1="148" y1="294" x2="732" y2="252" stroke="#1565C0" stroke-width="1.5" marker-end="url(#ag)"/>
+  <line x1="148" y1="312" x2="732" y2="432" stroke="#1565C0" stroke-width="1.5" marker-end="url(#ag)"/>
+  <line x1="148" y1="330" x2="732" y2="502" stroke="#1565C0" stroke-width="1.5" marker-end="url(#ag)"/>
+
+  <!-- Guest to UC05 -->
+  <line x1="148" y1="348" x2="732" y2="342" stroke="#1565C0" stroke-width="1.5" marker-end="url(#ag)"/>
+
+  <!-- ===================== ASSOCIATIONS: USER ===================== -->
+
+  <line x1="148" y1="510" x2="582" y2="602" stroke="#2E7D32" stroke-width="1.5" marker-end="url(#au)"/>
+  <line x1="148" y1="530" x2="732" y2="602" stroke="#2E7D32" stroke-width="1.5" marker-end="url(#au)"/>
+
+  <!-- ===================== ASSOCIATIONS: ADMIN ===================== -->
+
+  <line x1="1312" y1="225" x2="678" y2="727" stroke="#C62828" stroke-width="1.5" marker-end="url(#aa)"/>
+  <line x1="1312" y1="245" x2="678" y2="817" stroke="#C62828" stroke-width="1.5" marker-end="url(#aa)"/>
+  <line x1="1312" y1="265" x2="678" y2="907" stroke="#C62828" stroke-width="1.5" marker-end="url(#aa)"/>
+  <line x1="1312" y1="285" x2="732" y2="907" stroke="#C62828" stroke-width="1.5" marker-end="url(#aa)"/>
+
+  <!-- ===================== ASSOCIATIONS: CRAWLER ===================== -->
+
+  <line x1="1312" y1="500" x2="968" y2="727" stroke="#6A1B9A" stroke-width="1.5" marker-end="url(#ac)"/>
+  <line x1="1312" y1="520" x2="968" y2="817" stroke="#6A1B9A" stroke-width="1.5" marker-end="url(#ac)"/>
+
+  <!-- ===================== INCLUDE RELATIONSHIPS ===================== -->
+
+  <!-- UC09 --<<include>>--> UC06 -->
+  <path d="M700,576 Q700,500 815,274" fill="none" stroke="#E65100" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#ainc)"/>
+
+  <!-- UC06 --<<include>>--> UC03 -->
+  <path d="M783,262 Q700,270 678,342" fill="none" stroke="#E65100" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#ainc)"/>
+
+  <!-- UC06 --<<include>>--> UC04 -->
+  <path d="M783,274 Q700,320 678,432" fill="none" stroke="#E65100" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#ainc)"/>
+
+  <!-- UC03 --<<include>>--> UC05 -->
+  <line x1="678" y1="342" x2="732" y2="342" stroke="#E65100" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#ainc)"/>
+
+  <!-- UC14 --<<include>>--> UC13 -->
+  <line x1="850" y1="791" x2="850" y2="751" stroke="#E65100" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#ainc)"/>
+
+  <!-- ===================== EXTEND RELATIONSHIPS ===================== -->
+
+  <!-- UC13 --<<extend>>--> UC11 -->
+  <line x1="735" y1="727" x2="678" y2="727" stroke="#1565C0" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#aext)"/>
+
+  <!-- UC08 --<<extend>>--> UC07 -->
+  <line x1="850" y1="476" x2="850" y2="456" stroke="#1565C0" stroke-width="1.2" stroke-dasharray="6,3" marker-end="url(#aext)"/>
+
+  <!-- ===================== LABELS ===================== -->
+
+  <!-- include label: UC09-->UC06 -->
+  <rect x="715" y="434" width="42" height="15" rx="3" fill="white" stroke="#E65100" stroke-width="0.8"/>
+  <text x="736" y="444" text-anchor="middle" fill="#E65100" font-size="9" font-weight="bold">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- include label: UC06-->UC03 -->
+  <rect x="711" y="293" width="42" height="15" rx="3" fill="white" stroke="#E65100" stroke-width="0.8"/>
+  <text x="732" y="303" text-anchor="middle" fill="#E65100" font-size="9" font-weight="bold">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- include label: UC06-->UC04 -->
+  <rect x="711" y="360" width="42" height="15" rx="3" fill="white" stroke="#E65100" stroke-width="0.8"/>
+  <text x="732" y="370" text-anchor="middle" fill="#E65100" font-size="9" font-weight="bold">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- include label: UC03-->UC05 -->
+  <rect x="690" y="331" width="42" height="15" rx="3" fill="white" stroke="#E65100" stroke-width="0.8"/>
+  <text x="711" y="341" text-anchor="middle" fill="#E65100" font-size="9" font-weight="bold">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- include label: UC14-->UC13 -->
+  <rect x="808" y="765" width="42" height="15" rx="3" fill="white" stroke="#E65100" stroke-width="0.8"/>
+  <text x="829" y="775" text-anchor="middle" fill="#E65100" font-size="9" font-weight="bold">&lt;&lt;include&gt;&gt;</text>
+
+  <!-- extend label: UC13-->UC11 -->
+  <rect x="685" y="716" width="40" height="15" rx="3" fill="white" stroke="#1565C0" stroke-width="0.8"/>
+  <text x="705" y="726" text-anchor="middle" fill="#1565C0" font-size="9" font-weight="bold">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- extend label: UC08-->UC07 -->
+  <rect x="808" y="461" width="40" height="15" rx="3" fill="white" stroke="#1565C0" stroke-width="0.8"/>
+  <text x="828" y="471" text-anchor="middle" fill="#1565C0" font-size="9" font-weight="bold">&lt;&lt;extend&gt;&gt;</text>
+
+  <!-- ===================== LEGEND ===================== -->
+
+  <g transform="translate(40, 710)">
+    <rect x="0" y="0" width="205" height="180" fill="white" stroke="#d0d5dd" stroke-width="1" rx="10" filter="url(#sh)"/>
+    <text x="102" y="24" text-anchor="middle" fill="#1a1a2e" font-size="13" font-weight="bold">CHU THICH</text>
+
+    <line x1="18" y1="44" x2="58" y2="44" stroke="#555" stroke-width="1.5" marker-end="url(#ag)"/>
+    <text x="68" y="48" fill="#333" font-size="11">Association</text>
+
+    <line x1="18" y1="74" x2="58" y2="74" stroke="#E65100" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#ainc)"/>
+    <text x="68" y="78" fill="#E65100" font-size="11" font-weight="bold">&lt;&lt;include&gt;&gt;</text>
+    <text x="68" y="94" fill="#888" font-size="10">Bat buoc phai co</text>
+
+    <line x1="18" y1="114" x2="58" y2="114" stroke="#1565C0" stroke-width="1.5" stroke-dasharray="6,3" marker-end="url(#aext)"/>
+    <text x="68" y="118" fill="#1565C0" font-size="11" font-weight="bold">&lt;&lt;extend&gt;&gt;</text>
+    <text x="68" y="134" fill="#888" font-size="10">Mo rong them</text>
+
+    <line x1="18" y1="154" x2="58" y2="154" stroke="#1a1a2e" stroke-width="2.5" stroke-dasharray="8,4"/>
+    <text x="68" y="158" fill="#333" font-size="11">System Boundary</text>
+  </g>
+
+  <text x="40" y="960" fill="#999" font-size="11">StayEase v1.0 &middot; 4 Actors &middot; 16 Use Cases</text>
+</svg>
+
+  <div class="footer">
+    <span>StayEase &mdash; UML Use Case Diagram</span>
+    <span>4 Actors &middot; 16 Use Cases</span>
+  </div>
+</div>
+</body>
+</html>

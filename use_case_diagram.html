@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>StayEase - Use Case Diagram</title>
+<style>
+  body { margin: 0; background: #f0f2f5; display: flex; justify-content: center; padding: 20px; font-family: 'Segoe UI', Arial, sans-serif; }
+  svg { background: white; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1400 900" width="1400" height="900" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#555"/>
+    </marker>
+    <marker id="arrow-extend" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2d8cf0"/>
+    </marker>
+    <marker id="arrow-include" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e67e22"/>
+    </marker>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1a1a2e"/>
+      <stop offset="100%" style="stop-color:#16213e"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="900" fill="white" rx="12"/>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="1400" height="50" fill="url(#headerGrad)" rx="12"/>
+  <rect x="0" y="25" width="1400" height="25" fill="url(#headerGrad)"/>
+  <text x="700" y="33" text-anchor="middle" fill="white" font-size="18" font-weight="bold">SƠ ĐỒ USE CASE - HỆ THỐNG ĐẶT PHÒNG StayEase</text>
+
+  <!-- System Boundary -->
+  <rect x="340" y="70" width="700" height="800" fill="#f8f9fc" stroke="#1a1a2e" stroke-width="2" rx="10" filter="url(#shadow)"/>
+  <text x="690" y="95" text-anchor="middle" fill="#1a1a2e" font-size="14" font-weight="bold">Hệ thống StayEase</text>
+
+  <!-- ============ ACTORS ============ -->
+
+  <!-- Guest Actor -->
+  <ellipse cx="100" cy="150" rx="22" ry="22" fill="#e8f4fd" stroke="#2196F3" stroke-width="2"/>
+  <line x1="100" y1="172" x2="100" y2="220" stroke="#2196F3" stroke-width="2"/>
+  <line x1="70" y1="192" x2="130" y2="192" stroke="#2196F3" stroke-width="2"/>
+  <line x1="100" y1="220" x2="75" y2="260" stroke="#2196F3" stroke-width="2"/>
+  <line x1="100" y1="220" x2="125" y2="260" stroke="#2196F3" stroke-width="2"/>
+  <text x="100" y="285" text-anchor="middle" fill="#2196F3" font-size="13" font-weight="bold">Khách vãng lai</text>
+  <text x="100" y="300" text-anchor="middle" fill="#666" font-size="11">(Guest)</text>
+
+  <!-- User Actor -->
+  <ellipse cx="100" cy="380" rx="22" ry="22" fill="#e8f8e8" stroke="#4CAF50" stroke-width="2"/>
+  <line x1="100" y1="402" x2="100" y2="450" stroke="#4CAF50" stroke-width="2"/>
+  <line x1="70" y1="422" x2="130" y2="422" stroke="#4CAF50" stroke-width="2"/>
+  <line x1="100" y1="450" x2="75" y2="490" stroke="#4CAF50" stroke-width="2"/>
+  <line x1="100" y1="450" x2="125" y2="490" stroke="#4CAF50" stroke-width="2"/>
+  <text x="100" y="515" text-anchor="middle" fill="#4CAF50" font-size="13" font-weight="bold">Người dùng</text>
+  <text x="100" y="530" text-anchor="middle" fill="#666" font-size="11">(Đã đăng nhập)</text>
+
+  <!-- Admin Actor -->
+  <ellipse cx="1300" cy="150" rx="22" ry="22" fill="#fde8e8" stroke="#f44336" stroke-width="2"/>
+  <line x1="1300" y1="172" x2="1300" y2="220" stroke="#f44336" stroke-width="2"/>
+  <line x1="1270" y1="192" x2="1330" y2="192" stroke="#f44336" stroke-width="2"/>
+  <line x1="1300" y1="220" x2="1275" y2="260" stroke="#f44336" stroke-width="2"/>
+  <line x1="1300" y1="220" x2="1325" y2="260" stroke="#f44336" stroke-width="2"/>
+  <text x="1300" y="285" text-anchor="middle" fill="#f44336" font-size="13" font-weight="bold">Quản trị viên</text>
+  <text x="1300" y="300" text-anchor="middle" fill="#666" font-size="11">(Admin)</text>
+
+  <!-- Crawler Actor -->
+  <ellipse cx="1300" cy="500" rx="22" ry="22" fill="#f0e6ff" stroke="#9C27B0" stroke-width="2"/>
+  <line x1="1300" y1="522" x2="1300" y2="570" stroke="#9C27B0" stroke-width="2"/>
+  <line x1="1270" y1="542" x2="1330" y2="542" stroke="#9C27B0" stroke-width="2"/>
+  <line x1="1300" y1="570" x2="1275" y2="610" stroke="#9C27B0" stroke-width="2"/>
+  <line x1="1300" y1="570" x2="1325" y2="610" stroke="#9C27B0" stroke-width="2"/>
+  <text x="1300" y="635" text-anchor="middle" fill="#9C27B0" font-size="13" font-weight="bold">Hệ thống</text>
+  <text x="1300" y="650" text-anchor="middle" fill="#9C27B0" font-size="13" font-weight="bold">Crawler</text>
+  <text x="1300" y="665" text-anchor="middle" fill="#666" font-size="11">(Tự động)</text>
+
+  <!-- ============ USE CASES (Guest area - top) ============ -->
+
+  <!-- UC1 - Xem trang chủ -->
+  <ellipse cx="530" cy="140" rx="90" ry="28" fill="white" stroke="#2196F3" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="530" y="145" text-anchor="middle" fill="#333" font-size="12">Xem trang chủ</text>
+
+  <!-- UC2 - Tìm kiếm -->
+  <ellipse cx="530" cy="210" rx="90" ry="28" fill="white" stroke="#2196F3" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="530" y="215" text-anchor="middle" fill="#333" font-size="12">Tìm kiếm khách sạn</text>
+
+  <!-- UC3 - Xem chi tiết -->
+  <ellipse cx="530" cy="280" rx="95" ry="28" fill="white" stroke="#2196F3" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="530" y="285" text-anchor="middle" fill="#333" font-size="12">Xem chi tiết khách sạn</text>
+
+  <!-- UC4 - DS phòng -->
+  <ellipse cx="530" cy="350" rx="95" ry="28" fill="white" stroke="#2196F3" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="530" y="355" text-anchor="middle" fill="#333" font-size="12">Xem danh sách phòng</text>
+
+  <!-- UC5 - Tính giá -->
+  <ellipse cx="750" cy="210" rx="85" ry="28" fill="white" stroke="#2196F3" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="750" y="215" text-anchor="middle" fill="#333" font-size="12">Tính giá đặt phòng</text>
+
+  <!-- UC6 - Đăng ký -->
+  <ellipse cx="750" cy="350" rx="85" ry="28" fill="white" stroke="#2196F3" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="750" y="355" text-anchor="middle" fill="#333" font-size="12">Đăng ký tài khoản</text>
+
+  <!-- UC7 - Đăng nhập -->
+  <ellipse cx="750" cy="420" rx="80" ry="28" fill="white" stroke="#2196F3" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="750" y="425" text-anchor="middle" fill="#333" font-size="12">Đăng nhập</text>
+
+  <!-- UC8 - Đặt phòng -->
+  <ellipse cx="750" cy="490" rx="100" ry="28" fill="white" stroke="#4CAF50" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="750" y="495" text-anchor="middle" fill="#333" font-size="12">Đặt phòng</text>
+
+  <!-- UC9 - Đăng xuất -->
+  <ellipse cx="750" cy="560" rx="80" ry="28" fill="white" stroke="#4CAF50" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="750" y="565" text-anchor="middle" fill="#333" font-size="12">Đăng xuất</text>
+
+  <!-- ============ USE CASES (Admin area - bottom) ============ -->
+
+  <!-- UC10 - Quản lý DL KS -->
+  <ellipse cx="530" cy="670" rx="100" ry="28" fill="white" stroke="#f44336" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="530" y="675" text-anchor="middle" fill="#333" font-size="12">Quản lý dữ liệu KS</text>
+
+  <!-- UC11 - Thu thập DL -->
+  <ellipse cx="750" cy="630" rx="100" ry="28" fill="white" stroke="#9C27B0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="750" y="635" text-anchor="middle" fill="#333" font-size="12">Thu thập dữ liệu</text>
+
+  <!-- UC12 - Quản lý ảnh -->
+  <ellipse cx="750" cy="700" rx="90" ry="28" fill="white" stroke="#f44336" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="750" y="705" text-anchor="middle" fill="#333" font-size="12">Quản lý hình ảnh</text>
+
+  <!-- UC13 - Kiểm tra -->
+  <ellipse cx="530" cy="740" rx="90" ry="28" fill="white" stroke="#f44336" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="530" y="745" text-anchor="middle" fill="#333" font-size="12">Kiểm tra dữ liệu</text>
+
+  <!-- UC14 - Crawl ảnh -->
+  <ellipse cx="750" cy="770" rx="100" ry="28" fill="white" stroke="#9C27B0" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="750" y="775" text-anchor="middle" fill="#333" font-size="12">Crawl ảnh &amp; phòng</text>
+
+  <!-- ============ GUEST LINES ============ -->
+  <line x1="122" y1="155" x2="435" y2="142" stroke="#2196F3" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="122" y1="170" x2="440" y2="212" stroke="#2196F3" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="122" y1="185" x2="435" y2="282" stroke="#2196F3" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="122" y1="200" x2="435" y2="352" stroke="#2196F3" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="122" y1="215" x2="665" y2="212" stroke="#2196F3" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="122" y1="230" x2="665" y2="352" stroke="#2196F3" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="122" y1="245" x2="670" y2="422" stroke="#2196F3" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+
+  <!-- ============ USER LINES ============ -->
+  <line x1="122" y1="405" x2="650" y2="492" stroke="#4CAF50" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="122" y1="420" x2="670" y2="562" stroke="#4CAF50" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+
+  <!-- extends from đăng nhập/đăng ký to user -->
+  <line x1="750" y1="395" x2="750" y2="393" stroke="#2d8cf0" stroke-width="1.5"/>
+  <line x1="122" y1="390" x2="122" y2="380" stroke="#4CAF50" stroke-width="1.5"/>
+
+  <!-- ============ ADMIN LINES ============ -->
+  <line x1="1278" y1="160" x2="635" y2="672" stroke="#f44336" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="1278" y1="175" x2="650" y2="702" stroke="#f44336" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="1278" y1="190" x2="625" y2="742" stroke="#f44336" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+
+  <!-- ============ CRAWLER LINES ============ -->
+  <line x1="1278" y1="510" x2="855" y2="632" stroke="#9C27B0" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+  <line x1="1278" y1="525" x2="855" y2="772" stroke="#9C27B0" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6,3"/>
+
+  <!-- ============ INCLUDE RELATIONSHIPS ============ -->
+  <!-- UC5 includes UC3, UC4 -->
+  <line x1="715" y1="225" x2="630" y2="282" stroke="#e67e22" stroke-width="1" marker-end="url(#arrow-include)" stroke-dasharray="4,3"/>
+  <line x1="715" y1="235" x2="630" y2="348" stroke="#e67e22" stroke-width="1" marker-end="url(#arrow-include)" stroke-dasharray="4,3"/>
+
+  <!-- UC8 includes UC5 -->
+  <line x1="740" y1="462" x2="740" y2="243" stroke="#e67e22" stroke-width="1" marker-end="url(#arrow-include)" stroke-dasharray="4,3"/>
+
+  <!-- ============ LEGEND ============ -->
+  <rect x="40" y="700" width="200" height="130" fill="white" stroke="#ccc" stroke-width="1" rx="6"/>
+  <text x="140" y="720" text-anchor="middle" fill="#333" font-size="12" font-weight="bold">Chú thích</text>
+  <line x1="55" y1="738" x2="95" y2="738" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="100" y="742" fill="#333" font-size="11">Quan hệ (Association)</text>
+  <line x1="55" y1="760" x2="95" y2="760" stroke="#e67e22" stroke-width="1.5" marker-end="url(#arrow-include)" stroke-dasharray="4,3"/>
+  <text x="100" y="764" fill="#e67e22" font-size="11">&lt;&lt;include&gt;&gt;</text>
+  <text x="100" y="778" fill="#e67e22" font-size="10">(bắt buộc)</text>
+  <line x1="55" y1="796" x2="95" y2="796" stroke="#2d8cf0" stroke-width="1.5" marker-end="url(#arrow-extend)" stroke-dasharray="4,3"/>
+  <text x="100" y="800" fill="#2d8cf0" font-size="11">&lt;&lt;extend&gt;&gt;</text>
+  <text x="100" y="814" fill="#2d8cf0" font-size="10">(mở rộng)</text>
+
+  <!-- Color legend -->
+  <rect x="40" y="600" width="200" height="90" fill="white" stroke="#ccc" stroke-width="1" rx="6"/>
+  <text x="140" y="620" text-anchor="middle" fill="#333" font-size="12" font-weight="bold">Phân loại Actor</text>
+  <ellipse cx="60" cy="640" rx="10" ry="10" fill="#e8f4fd" stroke="#2196F3" stroke-width="1.5"/>
+  <text x="78" y="644" fill="#333" font-size="11">Guest</text>
+  <ellipse cx="60" cy="660" rx="10" ry="10" fill="#e8f8e8" stroke="#4CAF50" stroke-width="1.5"/>
+  <text x="78" y="664" fill="#333" font-size="11">Registered User</text>
+  <ellipse cx="192" cy="640" rx="10" ry="10" fill="#fde8e8" stroke="#f44336" stroke-width="1.5"/>
+  <text x="210" y="644" fill="#333" font-size="11">Admin</text>
+  <ellipse cx="192" cy="660" rx="10" ry="10" fill="#f0e6ff" stroke="#9C27B0" stroke-width="1.5"/>
+  <text x="210" y="664" fill="#333" font-size="11">Crawler</text>
+
+</svg>
+</body>
+</html>

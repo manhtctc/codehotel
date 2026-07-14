@@ -1,0 +1,26 @@
+{
+  "name": "stayease",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "crawl:images": "node booking_images_full_crawler.js",
+    "crawl:images:test": "set MAX_HOTELS=3&& node booking_images_full_crawler.js",
+    "crawl:images:retry": "node booking_images_retry.js",
+    "crawl:images:retry:test": "set MAX_HOTELS=5&& node booking_images_retry.js",
+    "crawl:images:status": "set STATUS_ONLY=1&& node booking_images_retry.js",
+    "crawl:agoda:rooms": "node agoda_room_crawler.js",
+    "crawl:agoda:rooms:test": "set MAX_HOTELS=3&& node agoda_room_crawler.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "mysql2": "^3.22.5",
+    "puppeteer": "^25.1.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  }
+}
